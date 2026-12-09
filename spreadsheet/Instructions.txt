@@ -1,0 +1,40 @@
+# Analysis — Instructions
+
+## Purpose
+This spreadsheet analyses delivery SLA performance using the CSV exports generated from the simulated SQLite database.
+
+## Data Imported
+The following CSV files were used:
+- `focus_delivery_minutes.csv`
+- `cluster_band_cells.csv`
+
+## Analysis Performed
+A separate Cell Stats sheet was created to calculate:
+- Number of delivered orders
+- Mean and median delivery time
+- Minimum and maximum delivery time
+- Standard deviation and standard error
+- 95% confidence interval for the mean
+- Percentage of orders delivered within 10 minutes
+- Percentage of orders taking more than 10 minutes
+- Percentage of orders delivered strictly under 10 minutes
+- Difference between the <=10-minute and <10-minute SLA definitions
+
+## Pivot Table and Heatmap
+A pivot table was created to compare SLA compliance across clusters and hour bands.
+
+Conditional formatting was applied:
+- Red: Compliance below 60%
+- Yellow: Compliance from 60% to below 80%
+- Green: Compliance of 80% or higher
+
+## Summary Checks
+COUNTIF formulas were used to identify:
+- 3 cluster-time combinations below 60% compliance.
+- 8 cluster-time combinations below 80% compliance.
+
+## Validation
+Spreadsheet results were compared with the SQL outputs to check consistency. The SLA definition used throughout the analysis is delivery within 10 minutes, including exactly 10 minutes. Cancelled orders were excluded from the compliance calculation.
+
+## Limitation
+The spreadsheet uses simulated data and should not be interpreted as actual Blinkit operational performance.
